@@ -13,15 +13,15 @@
   minHostVersion = ">=2026.6.9";
   expectedIntegrity = "";
   packageName = "@openclaw/searxng-plugin";
-  version = "2026.7.1";
-  tarballUrl = "https://registry.npmjs.org/@openclaw/searxng-plugin/-/searxng-plugin-2026.7.1.tgz";
-  npmIntegrity = "sha512-H3H1/XZD4/td4hAjtdbzpJgTPDqx5E258PUemFweNilHVtIW8Is4DwP81iNAOWgtlIxVD7Cpoh74F6nr54dEfQ==";
-  npmShasum = "0447b4e98d4eec93a38c00c4ecaf54c2bf5aee96";
-  nixHash = "sha256-nCeuGTrtpUTOYvdhDTqF93CsF5l/2JxxFRAtVT+/I9U=";
+  version = "2026.8.1-beta.2";
+  tarballUrl = "https://registry.npmjs.org/@openclaw/searxng-plugin/-/searxng-plugin-2026.8.1-beta.2.tgz";
+  npmIntegrity = "sha512-GrDjzaNRYKLjZegZP0tBAoyQBSicLPTZUSJOqaxK/aW8FR6+PK8wTSY9VPlkYNDS4Cln13tQujkx9U8rd7sw2w==";
+  npmShasum = "46f580a467e81c8ebfff0d2346f7384bfd820081";
+  nixHash = "sha256-D494JNcT38JOGGkp+SIjxa34nOh62PskEarTfF8dhM0=";
   dependencyMode = "none";
   manifestId = "searxng";
-  openclawCompat = ">=2026.7.1";
-  peerOpenClaw = ">=2026.7.1";
+  openclawCompat = ">=2026.8.1-beta.2";
+  peerOpenClaw = ">=2026.8.1-beta.2";
   runtimeExtensions = [
     "./dist/index.js"
   ];

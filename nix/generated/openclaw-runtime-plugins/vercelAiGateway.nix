@@ -13,15 +13,15 @@
   minHostVersion = ">=2026.6.9";
   expectedIntegrity = "";
   packageName = "@openclaw/vercel-ai-gateway-provider";
-  version = "2026.7.1";
-  tarballUrl = "https://registry.npmjs.org/@openclaw/vercel-ai-gateway-provider/-/vercel-ai-gateway-provider-2026.7.1.tgz";
-  npmIntegrity = "sha512-1x6m4OTI1A6RwiX0AgogUovZoyWtkV3L9HsyPf6hDUGTiQgFlJ0GvfRdagmghdXm74BI2co5TzS9U6GV17ACGw==";
-  npmShasum = "39fd39efd5781000d3ea20984ace083f395b082e";
-  nixHash = "sha256-xkw8Su3Py9IvwSY9s9PmprBMQOdSuN+1OygqXoy+0cw=";
+  version = "2026.8.1-beta.2";
+  tarballUrl = "https://registry.npmjs.org/@openclaw/vercel-ai-gateway-provider/-/vercel-ai-gateway-provider-2026.8.1-beta.2.tgz";
+  npmIntegrity = "sha512-YxUksNoZvjEkJRi0x8/uSTpWHnoREJv/IFIJgSeFG88GiTqAGGQhyMF5WVKcvXmMiRvtClfKX2ooDa7zcO3gJg==";
+  npmShasum = "74e129a15f508fe1b4b24d3320a9b3f0eb11c0fd";
+  nixHash = "sha256-teLtqdWO7dUtgLH3/+1cJsrcVQJG2TNrni/5GhySYQg=";
   dependencyMode = "none";
   manifestId = "vercel-ai-gateway";
-  openclawCompat = ">=2026.7.1";
-  peerOpenClaw = ">=2026.7.1";
+  openclawCompat = ">=2026.8.1-beta.2";
+  peerOpenClaw = ">=2026.8.1-beta.2";
   runtimeExtensions = [
     "./dist/index.js"
   ];

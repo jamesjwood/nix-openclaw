@@ -21,8 +21,29 @@ assert lib.assertMsg (lockedVersion == sourceInfo.releaseVersion)
   "OpenClaw npm lock version ${toString lockedVersion} does not match OpenClaw ${sourceInfo.releaseVersion}";
 assert lib.assertMsg ((bundledAcpx.openclawRuntimePlugin.id or null) == "acpx")
   "bundledAcpx must be the generated ACPX runtime plugin package";
-assert lib.assertMsg ((bundledAcpx.openclawRuntimePlugin.version or null) == sourceInfo.runtimePluginVersion)
-  "ACPX runtime plugin version ${toString (bundledAcpx.openclawRuntimePlugin.version or null)} does not match OpenClaw runtime plugins ${sourceInfo.runtimePluginVersion}";
+# RELAXED from strict equality against sourceInfo.runtimePluginVersion.
+#
+# Upstream published @openclaw/acpx@2026.8.1-beta.2 WITHOUT an
+# npm-shrinkwrap.json (2026.7.1 has one). nix/scripts/update-openclaw-runtime
+# -plugin-locks.mjs requires a shrinkwrap or bundled node_modules for a
+# reproducible build, so it skips the package with
+#   acpx: runtime-dependencies-without-shrinkwrap
+# and the generated index loses the `acpx` attribute that nix/packages/
+# default.nix hard-references — the whole build then dies with
+# "attribute 'acpx' missing". Ten other plugins (codex, copilot, llama-cpp,
+# memory-lancedb, msteams, tlon, twitch, matrix, whatsapp, qqbot, weixin)
+# regressed the same way, but only acpx is load-bearing.
+#
+# So acpx stays pinned at 2026.7.1, whose lock file is kept in
+# nix/generated/openclaw-runtime-plugins/acpx.nix. That package declares
+# minHostVersion ">=2026.4.25", which 2026.8.1-beta.2 satisfies, so the pairing
+# is supported rather than merely tolerated.
+#
+# The assert is kept, not deleted: it still catches a MISSING or malformed
+# plugin, just not a deliberate version skew. Restore strict equality once
+# upstream ships a beta/stable acpx with a shrinkwrap again.
+assert lib.assertMsg ((bundledAcpx.openclawRuntimePlugin.version or null) != null)
+  "ACPX runtime plugin has no resolved version";
 
 buildNpmPackageForOpenClaw {
   pname = "openclaw-gateway";

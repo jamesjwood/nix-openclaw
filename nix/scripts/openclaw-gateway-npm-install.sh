@@ -33,6 +33,40 @@ log_step() {
 
 log_step "copy package"
 cp -R "$package_root/." "$root/"
+
+# Graft the hoisted dependency tree in when the published package did not carry
+# its own.
+#
+# openclaw@2026.7.1-2 ships an npm-shrinkwrap.json, so npm installs that
+# package's dependencies NESTED at node_modules/openclaw/node_modules and the
+# copy above brings them along. openclaw@2026.8.1-beta.2 ships NO shrinkwrap
+# (verified against the published tarballs), so npm hoists those dependencies
+# to the wrapper's top-level ./node_modules instead and $root/node_modules does
+# not exist. The build still succeeds and the gateway then dies at first run
+# with "Cannot find package 'tslog'".
+#
+# Copying the hoisted tree to $root/node_modules puts it where Node's
+# resolution from $root/dist/*.js already looks, which restores the same layout
+# the shrinkwrapped release produced. The openclaw entry itself is skipped
+# because it IS $root — copying it into itself would recurse.
+#
+# Delete this block once upstream publishes a shrinkwrapped release again; the
+# guard makes it inert in that case rather than wrong.
+if [ ! -d "$root/node_modules" ] && [ -d node_modules ]; then
+  log_step "graft hoisted node_modules (package shipped no shrinkwrap)"
+  mkdir -p "$root/node_modules"
+  for entry in node_modules/* node_modules/.[!.]*; do
+    [ -e "$entry" ] || continue
+    name="$(basename "$entry")"
+    # Skip the package being installed and npm's bin shim directory: the shims
+    # are symlinks into paths that do not exist in $out and would trip the
+    # dangling-symlink check below.
+    case "$name" in
+      openclaw | .bin | .package-lock.json) continue ;;
+    esac
+    cp -R "$entry" "$root/node_modules/$name"
+  done
+fi
 log_step "patch npm dist"
 OPENCLAW_PACKAGE_ROOT="$root" "$NODE_BIN" "$OPENCLAW_PATCH_NPM_DIST_SCRIPT"
 
